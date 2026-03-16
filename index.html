@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justine Delima | Portfolio</title>
+
+<style>
+
+/* GENERAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:#f5f5f5;
+scroll-behavior:smooth;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+display:flex;
+flex-direction:column;
+align-items:flex-start; /* moves content to the left */
+padding:40px 60px;
+background:#000;
+border-bottom:3px solid #ffd60a;
+}
+
+header h1{
+font-size:40px;
+color:#ffd60a;
+letter-spacing:2px;
+}
+
+header p{
+color:#facc15;
+margin-top:5px;
+font-size:16px;
+}
+
+/* NAVIGATION */
+nav{
+text-align:center;
+padding:15px;
+background:#111;
+}
+
+nav a{
+color:#fff;
+margin:0 20px;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd60a;
+}
+
+/* SECTIONS */
+section{
+max-width:1000px;
+margin:auto;
+padding:60px 20px;
+}
+
+/* CARD DESIGN */
+.card{
+background:#1a1a1a;
+padding:30px;
+margin:30px 0;
+border-radius:12px;
+border-left:5px solid #ffd60a;
+box-shadow:0 20px 35px rgba(0,0,0,0.7);
+
+opacity:0;
+transform:translateY(40px);
+transition:all 0.8s ease;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* PROJECT GRID */
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.project{
+background:#111;
+padding:20px;
+border-radius:10px;
+border:1px solid #ffd60a;
+transition:0.3s;
+}
+
+.project:hover{
+transform:scale(1.05);
+background:#1f1f1f;
+box-shadow:0 0 15px #ffd60a;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:25px;
+background:#000;
+color:#ffd60a;
+margin-top:40px;
+}
+
+/* FLOATING ANIMATED BOX */
+.animated-box{
+position:fixed;
+width:120px;
+height:120px;
+border:3px solid #ffd60a;
+top:80%;
+left:90%;
+transform:translate(-50%,-50%);
+animation:float 6s infinite ease-in-out;
+opacity:0.4;
+}
+
+@keyframes float{
+0%{transform:translate(-50%,-50%) rotate(0deg);}
+50%{transform:translate(-60%,-60%) rotate(180deg);}
+100%{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="Justine.jpg.jpg" alt="Justine Delima" style="width:120px; height:120px; border-radius:50%; border:3px solid #ffd60a; margin-bottom:15px;"/>
+<h1>Hi, I'm Justine Delima</h1>
+<p>Computer Science Student | Future Web Developer</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+<div class="card">
+<h2>About Me</h2>
+<p>Hello! I’m a Computer Science student with a strong interest in programming, web development, and modern technology. I enjoy creating projects that solve real-world problems and help improve people's daily tasks. I am constantly learning new tools and technologies to grow as a future software developer.</p>
+</div>
+</section>
+
+<section id="projects">
+<div class="card">
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="project">
+<h3>Library Management System</h3>
+<p>A system that helps manage books, borrowers, and borrowing records in a library to make the process of tracking books easier.</p>
+</div>
+
+<div class="project">
+<h3>To-Do List Web App</h3>
+<p>A web application that allows users to add, edit, and delete daily tasks to help them stay organized and manage their time better.</p>
+</div>
+
+<div class="project">
+<h3>Weather Forecast App</h3>
+<p>Shows real-time weather updates using public APIs.</p>
+</div>
+
+<div class="project">
+<h3>Chat Application</h3>
+<p>Real-time messaging app for users to connect online.</p>
+</div>
+
+<div class="project">
+<h3>Expense Tracker</h3>
+<p>Track daily expenses and visualize spending trends.</p>
+</div>
+
+<div class="project">
+<h3>E-commerce Website</h3>
+<p>A simple online store to browse products, add to cart, and simulate checkout.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="card">
+<h2>Contact</h2>
+<p>Email: JstnDelima7@gmail.com</p>
+<p>Number: 09235689124</p>
+<p>Facebook: Justine Delima</p>
+</div>
+</section>
+
+<footer>
+<p>Justine Luis Delima</p>
+<p>Future Web Developer passionate about creating clean,responsive, and modern websites.</p>
+</footer>
+
+<div class="animated-box"></div>
+
+<script>
+
+/* Scroll Animation */
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+
+cards.forEach(card => {
+
+const cardTop = card.getBoundingClientRect().top;
+const trigger = window.innerHeight - 100;
+
+if(cardTop < trigger){
+card.classList.add('show');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
